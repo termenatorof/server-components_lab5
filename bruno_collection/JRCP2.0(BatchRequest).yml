@@ -1,0 +1,35 @@
+info:
+  name: JRCP2.0(BatchRequest)
+  type: http
+  seq: 17
+
+http:
+  method: POST
+  url: http://localhost:8080/rpc
+  body:
+    type: json
+    data: |-
+      [
+        {
+          "jsonrpc": "2.0",
+          "method": "get_categories",
+          "params": { "user_id": 1 },
+          "id": 10
+        },
+        {
+          "jsonrpc": "2.0",
+          "method": "get_records",
+          "params": { "user_id": 1 },
+          "id": 11
+        }
+      ]
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhcnRlbSIsInJvbGVzIjpbImFkbWluIl0sImlhdCI6MTc5NjQxMzgwOSwiZXhwIjoxNzk2NTAwMjA5fQ.AO3YnCuqTTFZTEd6VSuhcYQKHgFkpVSXHH9ErvKHvN-eACyAWlwUjIABoUeQhFzs
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

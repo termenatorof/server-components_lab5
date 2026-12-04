@@ -1,0 +1,23 @@
+info:
+  name: Userreg2
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://localhost:8081/register
+  body:
+    type: json
+    data: |-
+      {
+        "name": "milana",
+        "password": "password123"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

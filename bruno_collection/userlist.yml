@@ -1,0 +1,18 @@
+info:
+  name: userlist
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: http://localhost:8081/user/1
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhcnRlbSIsInJvbGVzIjpbInVzZXIiXSwiaWF0IjoxNzk2NDEyOTE0LCJleHAiOjE3OTY0OTkzMTR9.I72flHApga7kY56-tQyBSOyMZUAWmu8KLxwOey3RE2_hcljGOkZvprUAicV3QRic
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

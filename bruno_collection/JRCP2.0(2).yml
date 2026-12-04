@@ -1,0 +1,30 @@
+info:
+  name: JRCP2.0(2)
+  type: http
+  seq: 12
+
+http:
+  method: POST
+  url: http://localhost:8080/rpc
+  body:
+    type: json
+    data: |-
+      {
+        "jsonrpc": "2.0",
+        "method": "create_category",
+        "params": {
+          "name": "Games",
+          "user_id": 1
+        },
+        "id": 2
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhcnRlbSIsInJvbGVzIjpbImFkbWluIl0sImlhdCI6MTc5NjQxMzgwOSwiZXhwIjoxNzk2NTAwMjA5fQ.AO3YnCuqTTFZTEd6VSuhcYQKHgFkpVSXHH9ErvKHvN-eACyAWlwUjIABoUeQhFzs
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

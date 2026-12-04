@@ -1,0 +1,19 @@
+info:
+  name: grpcValidateUser
+  type: grpc
+  seq: 21
+
+grpc:
+  url: grpc://localhost:50051
+  method: /auth.AuthService/ValidateUser
+  methodType: unary
+  protoFilePath: ../user-service/src/main/proto/auth.proto
+  message:
+    - title: message 1
+      message: |-
+        {
+          "user_id": 1
+        }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhcnRlbSIsInJvbGVzIjpbImFkbWluIl0sImlhdCI6MTc5NjQxMzgwOSwiZXhwIjoxNzk2NTAwMjA5fQ.AO3YnCuqTTFZTEd6VSuhcYQKHgFkpVSXHH9ErvKHvN-eACyAWlwUjIABoUeQhFzs

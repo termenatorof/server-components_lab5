@@ -1,5 +1,6 @@
 package com.example.server_components.dto;
 
+import com.example.server_components.model.Category;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public record CategoryResponseDto(
@@ -8,7 +9,6 @@ public record CategoryResponseDto(
         @JsonProperty("user_id") Long userId
 ) {
     public static CategoryResponseDto fromEntity(Category category) {
-        Long ownerId = category.getUser() != null ? category.getUser().getId() : null;
-        return new CategoryResponseDto(category.getId(), category.getName(), ownerId);
+        return new CategoryResponseDto(category.getId(), category.getName(), category.getUserId());
     }
 }

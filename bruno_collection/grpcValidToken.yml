@@ -1,0 +1,19 @@
+info:
+  name: grpcValidToken
+  type: grpc
+  seq: 19
+
+grpc:
+  url: grpc://localhost:50051
+  method: /auth.AuthService/ValidateToken
+  methodType: unary
+  protoFilePath: ../user-service/src/main/proto/auth.proto
+  message:
+    - title: message 1
+      message: |-
+        {
+          "token": "eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhcnRlbSIsInJvbGVzIjpbImFkbWluIl0sImlhdCI6MTc5NjQxMzgwOSwiZXhwIjoxNzk2NTAwMjA5fQ.AO3YnCuqTTFZTEd6VSuhcYQKHgFkpVSXHH9ErvKHvN-eACyAWlwUjIABoUeQhFzs"
+        }
+  auth:
+    type: bearer
+    token: ""

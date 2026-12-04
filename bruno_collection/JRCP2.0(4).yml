@@ -1,0 +1,31 @@
+info:
+  name: JRCP2.0(4)
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: http://localhost:8080/rpc
+  body:
+    type: json
+    data: |-
+      {
+        "jsonrpc": "2.0",
+        "method": "create_record",
+        "params": {
+          "user_id": 1,
+          "category_id": 1,
+          "amount": 120.75
+        },
+        "id": 4
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhcnRlbSIsInJvbGVzIjpbImFkbWluIl0sImlhdCI6MTc5NjQxMzgwOSwiZXhwIjoxNzk2NTAwMjA5fQ.AO3YnCuqTTFZTEd6VSuhcYQKHgFkpVSXHH9ErvKHvN-eACyAWlwUjIABoUeQhFzs
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

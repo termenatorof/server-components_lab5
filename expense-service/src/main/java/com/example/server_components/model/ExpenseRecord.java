@@ -11,9 +11,8 @@ public class ExpenseRecord {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+    @Column(name = "user_id", nullable = false)
+    private Long userId;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "category_id", nullable = false)
@@ -27,8 +26,8 @@ public class ExpenseRecord {
 
     public ExpenseRecord() {}
 
-    public ExpenseRecord(User user, Category category, String createdAt, BigDecimal amount) {
-        this.user = user;
+    public ExpenseRecord(Long userId, Category category, String createdAt, BigDecimal amount) {
+        this.userId = userId;
         this.category = category;
         this.createdAt = createdAt;
         this.amount = amount;
@@ -37,8 +36,8 @@ public class ExpenseRecord {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public User getUser() { return user; }
-    public void setUser(User user) { this.user = user; }
+    public Long getUserId() { return userId; }
+    public void setUserId(Long userId) { this.userId = userId; }
 
     public Category getCategory() { return category; }
     public void setCategory(Category category) { this.category = category; }

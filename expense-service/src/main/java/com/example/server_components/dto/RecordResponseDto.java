@@ -1,5 +1,6 @@
 package com.example.server_components.dto;
 
+import com.example.server_components.model.ExpenseRecord;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.math.BigDecimal;
@@ -14,7 +15,7 @@ public record RecordResponseDto(
     public static RecordResponseDto fromEntity(ExpenseRecord record) {
         return new RecordResponseDto(
                 record.getId(),
-                record.getUser().getId(),
+                record.getUserId(),
                 record.getCategory().getId(),
                 record.getCreatedAt(),
                 record.getAmount()
