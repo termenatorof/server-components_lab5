@@ -10,19 +10,34 @@ jobs:
   lint-and-build:
     runs-on: ubuntu-latest
     services:
-      postgres:
+      user-db:
         image: postgres:16-alpine
         env:
-          POSTGRES_DB: expense_db
-          POSTGRES_USER: expense_user
-          POSTGRES_PASSWORD: expense_password
+          POSTGRES_DB: user_db
+          POSTGRES_USER: user_svc
+          POSTGRES_PASSWORD: user_pass
         ports:
-          - 5432:5432
+          - 5433:5432
         options: >-
-          --health-cmd pg_isready
+          --health-cmd "pg_isready -U user_svc -d user_db"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
+
+      expense-db:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: expense_db
+          POSTGRES_USER: expense_svc
+          POSTGRES_PASSWORD: expense_pass
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U expense_svc -d expense_db"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -33,20 +48,32 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           cache: maven
+          cache-dependency-path: '**/pom.xml'
 
-      - name: Make Maven Wrapper executable
-        run: chmod +x mvnw
+      - name: Make Maven Wrappers executable
+        run: chmod +x user-service/mvnw expense-service/mvnw
 
-      - name: Run Integration & Unit Tests with PostgreSQL
+      - name: Test user-service
+        working-directory: user-service
         env:
-          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/expense_db
-          SPRING_DATASOURCE_USERNAME: expense_user
-          SPRING_DATASOURCE_PASSWORD: expense_password
-          JWT_SECRET_KEY: super-secret-jwt-signing-key-for-kpi-lab4-256bits-minimum
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5433/user_db
+          SPRING_DATASOURCE_USERNAME: user_svc
+          SPRING_DATASOURCE_PASSWORD: user_pass
+          JWT_SECRET_KEY: super-secret-jwt-signing-key-for-kpi-lab5-256bits-minimum
         run: ./mvnw clean verify
 
-      - name: Build Docker Image
-        run: docker build -t server-app:latest .
+      - name: Test expense-service
+        working-directory: expense-service
+        env:
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/expense_db
+          SPRING_DATASOURCE_USERNAME: expense_svc
+          SPRING_DATASOURCE_PASSWORD: expense_pass
+          USER_SERVICE_GRPC_HOST: localhost
+          USER_SERVICE_GRPC_PORT: 50051
+        run: ./mvnw clean verify
 
       - name: Validate Docker Compose Configuration
         run: docker compose config
+
+      - name: Build Docker Images
+        run: docker compose build
